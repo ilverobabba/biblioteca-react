@@ -1,0 +1,126 @@
+{
+  "genres": [
+    {
+      "id": "1",
+      "name": "Romanzo"
+    },
+    {
+      "id": "2",
+      "name": "Fantascienza"
+    },
+    {
+      "id": "3",
+      "name": "Fantasy"
+    },
+    {
+      "id": "4",
+      "name": "Saggio"
+    },
+    {
+      "id": "5",
+      "name": "Fumetto"
+    }
+  ],
+  "books": [
+    {
+      "id": "1",
+      "title": "Il nome della rosa",
+      "author": "Umberto Eco",
+      "year": 1980,
+      "pages": 503,
+      "available": true,
+      "genreId": "1"
+    },
+    {
+      "id": "2",
+      "title": "Il barone rampante",
+      "author": "Italo Calvino",
+      "year": 1957,
+      "pages": 280,
+      "available": false,
+      "genreId": "1"
+    },
+    {
+      "id": "3",
+      "title": "La coscienza di Zeno",
+      "author": "Italo Svevo",
+      "year": 1923,
+      "pages": 480,
+      "available": true,
+      "genreId": "1"
+    },
+    {
+      "id": "4",
+      "title": "1984",
+      "author": "George Orwell",
+      "year": 1949,
+      "pages": 328,
+      "available": true,
+      "genreId": "2"
+    },
+    {
+      "id": "5",
+      "title": "Dune",
+      "author": "Frank Herbert",
+      "year": 1965,
+      "pages": 688,
+      "available": false,
+      "genreId": "2"
+    },
+    {
+      "id": "6",
+      "title": "Fahrenheit 451",
+      "author": "Ray Bradbury",
+      "year": 1953,
+      "pages": 256,
+      "available": true,
+      "genreId": "2"
+    },
+    {
+      "id": "7",
+      "title": "Il Signore degli Anelli",
+      "author": "J.R.R. Tolkien",
+      "year": 1954,
+      "pages": 1216,
+      "available": true,
+      "genreId": "3"
+    },
+    {
+      "id": "8",
+      "title": "Harry Potter e la pietra filosofale",
+      "author": "J.K. Rowling",
+      "year": 1997,
+      "pages": 293,
+      "available": true,
+      "genreId": "3"
+    },
+    {
+      "id": "9",
+      "title": "Sapiens",
+      "author": "Yuval Noah Harari",
+      "year": 2011,
+      "pages": 498,
+      "available": false,
+      "genreId": "4"
+    },
+    {
+      "id": "10",
+      "title": "Clean Code",
+      "author": "Robert C. Martin",
+      "year": 2008,
+      "pages": 464,
+      "available": true,
+      "genreId": "4"
+    },
+    {
+      "id": "11",
+      "title": "Kobane Calling",
+      "author": "Zerocalcare",
+      "year": 2016,
+      "pages": 272,
+      "available": true,
+      "genreId": "5"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
