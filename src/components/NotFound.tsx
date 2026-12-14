@@ -5,7 +5,7 @@ type NotFoundProps = {
     message: string;
 }
 
-// usato sia per gli indirizzi che non esistono sia per i libri che non esistono
+
 const NotFound = ({ message }: NotFoundProps) => {
     return (
         <div className="text-center py-12">

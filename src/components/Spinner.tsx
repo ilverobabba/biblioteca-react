@@ -4,7 +4,7 @@ type SpinnerProps = {
     text?: string;
 }
 
-// l'indicatore di caricamento
+
 const Spinner = ({ text = 'Caricamento...' }: SpinnerProps) => {
     return (
         <p className="flex items-center justify-center gap-2 py-8 opacity-70">

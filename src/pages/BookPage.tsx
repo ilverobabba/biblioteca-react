@@ -19,7 +19,7 @@ const BookPage = () => {
     const [error, setError] = useState('')
 
     useEffect(() => {
-        // se id cambia mentre la richiesta è in corso, ignoro la risposta vecchia
+        
         let ignore = false
 
         getBook(id!)
@@ -35,15 +35,14 @@ const BookPage = () => {
                 if (!ignore) setLoading(false)
             })
 
-        // la funzione di "pulizia" parte quando id cambia o la pagina si chiude
+        
         return () => {
             ignore = true
         }
     }, [id])
 
     async function handleSubmit(values: BookFormValues) {
-        // il PUT sostituisce tutto il libro: parto dal libro intero così non perdo
-        // available e genreId, e sovrascrivo solo i 4 campi del form
+        
         await updateBook({ ...book!, ...values })
         navigate('/')
     }

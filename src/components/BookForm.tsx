@@ -4,13 +4,10 @@ import Button from "./Button";
 import type { BookFormValues } from "../types/book";
 
 type BookFormProps = {
-    // se c'è, il form modifica questo libro; se manca, il form aggiunge un libro nuovo
     book?: BookFormValues;
     onSubmit: (values: BookFormValues) => Promise<void>;
 }
 
-// Nel form tengo i valori come STRINGHE (è quello che dà <input>),
-// così posso capire se chi scrive ha lasciato vuoto o ha messo qualcosa che non è un numero.
 type FormFields = {
     title: string;
     author: string;
@@ -18,10 +15,10 @@ type FormFields = {
     pages: string;
 }
 
-// per ogni campo, un eventuale messaggio di errore
+
 type FormErrors = Partial<Record<keyof FormFields, string>>
 
-// trasforma il testo in numero; se è vuoto o non è un numero torna null
+
 function toNumber(text: string): number | null {
     if (text.trim() === '') {
         return null
@@ -30,7 +27,7 @@ function toNumber(text: string): number | null {
     return Number.isFinite(n) ? n : null
 }
 
-// controlla i campi e torna gli errori trovati (oggetto vuoto = tutto ok)
+
 function validate(fields: FormFields): FormErrors {
     const errors: FormErrors = {}
 
@@ -59,7 +56,7 @@ function validate(fields: FormFields): FormErrors {
 const inputClass = "bg-gray-200 rounded-full w-full py-2 px-4"
 
 const BookForm = ({ book, onSubmit }: BookFormProps) => {
-    // i valori iniziali: quelli del libro (modifica) oppure vuoti (aggiunta)
+    
     const [fields, setFields] = useState<FormFields>({
         title: book?.title ?? '',
         author: book?.author ?? '',
@@ -70,7 +67,7 @@ const BookForm = ({ book, onSubmit }: BookFormProps) => {
     const [isSubmitting, setIsSubmitting] = useState(false)
     const [submitError, setSubmitError] = useState('')
 
-    // un'unica funzione per aggiornare un campo qualsiasi
+    
     function setField(name: keyof FormFields, value: string) {
         setFields(prev => ({ ...prev, [name]: value }))
     }
@@ -82,7 +79,7 @@ const BookForm = ({ book, onSubmit }: BookFormProps) => {
         const foundErrors = validate(fields)
         setErrors(foundErrors)
         if (Object.keys(foundErrors).length > 0) {
-            return // ci sono errori: non invio niente
+            return 
         }
 
         setIsSubmitting(true)

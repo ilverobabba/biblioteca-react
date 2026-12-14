@@ -3,8 +3,7 @@ import { env } from "../utils/env";
 
 const url = `${env.backendUrl}/books`
 
-// fetch NON va in errore quando il server risponde 404 o 500: va in errore solo se il server è spento.
-// Questa funzione fa fallire anche le risposte "cattive", così basta un solo try/catch nei componenti.
+
 function check(res: Response) {
     if (!res.ok) {
         throw new Error(`Errore dal server: ${res.status}`)
@@ -19,8 +18,7 @@ export async function getBooks(): Promise<Book[]> {
     return res.json()
 }
 
-// se il libro non esiste json-server risponde 404 e torniamo undefined
-// (così la pagina può mostrare "libro non trovato")
+
 export async function getBook(id: string): Promise<Book | undefined> {
     const res = await fetch(`${url}/${id}`)
     if (res.status === 404) {

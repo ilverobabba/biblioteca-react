@@ -16,7 +16,6 @@ const BookRow = ({ book, onDelete }: BookRowProps) => {
     const [isDeleting, setIsDeleting] = useState(false)
 
     const loaned = isLoaned(book.id)
-    // il motivo per cui NON si può prendere (null = si può prendere)
     const blockReason = loaned ? null : getBlockReason(book)
 
     async function handleDelete() {

@@ -27,7 +27,6 @@ const HomePage = () => {
         try {
             await deleteBook(id)
             setBooks(prev => prev.filter(book => book.id !== id))
-            // se il libro era in prestito, esce dai prestiti e libera un posto
             giveBack(id)
         } catch {
             setError('Eliminazione non riuscita: il libro non è stato eliminato')

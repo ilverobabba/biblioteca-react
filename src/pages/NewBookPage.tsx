@@ -6,8 +6,7 @@ import Button from "../components/Button";
 import { createBook } from "../api/books";
 import type { BookFormValues } from "../types/book";
 
-// il genere si sceglie solo nel livello medio: per ora i libri nuovi
-// partono con il primo genere ("1" = Romanzo)
+
 const DEFAULT_GENRE_ID = "1"
 
 const NewBookPage = () => {
@@ -18,7 +17,7 @@ const NewBookPage = () => {
     }, [])
 
     async function handleSubmit(values: BookFormValues) {
-        // un libro nuovo è disponibile; l'id lo crea json-server
+        
         await createBook({ ...values, available: true, genreId: DEFAULT_GENRE_ID })
         navigate('/')
     }

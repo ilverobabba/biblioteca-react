@@ -1,8 +1,7 @@
 import { Outlet } from "react-router";
 import Header from "../components/Header";
 
-// l'intestazione sta qui, fuori dall'Outlet: così si vede su tutte le pagine
-// e non viene ricreata quando si cambia pagina
+
 const MainLayout = () => {
     return (
         <>

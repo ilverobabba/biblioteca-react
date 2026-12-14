@@ -1,14 +1,11 @@
 import { createContext, use, useState, type ReactNode } from "react";
 import type { Book } from "../types/book";
 
-// il numero massimo di libri che si possono avere in prestito
 export const MAX_LOANS = 3
 
 type LoansContextType = {
-    // gli id dei libri in prestito (salvo solo l'id, non tutto il libro)
     loanIds: string[];
     isLoaned: (id: string) => boolean;
-    // se una regola impedisce il prestito torna il motivo, altrimenti null
     getBlockReason: (book: Book) => string | null;
     borrow: (book: Book) => void;
     giveBack: (id: string) => void;
@@ -25,7 +22,6 @@ const LoansProvider = ({ children }: LoansProviderProps) => {
 
     const isLoaned = (id: string) => loanIds.includes(id)
 
-    // le due regole stanno qui, in un unico posto
     const getBlockReason = (book: Book) => {
         if (!book.available) {
             return 'Non disponibile: qualcun altro ha già questo libro'
@@ -37,7 +33,6 @@ const LoansProvider = ({ children }: LoansProviderProps) => {
     }
 
     const borrow = (book: Book) => {
-        // controllo le regole anche qui, non mi fido solo del bottone disabilitato
         if (isLoaned(book.id) || getBlockReason(book)) {
             return
         }
